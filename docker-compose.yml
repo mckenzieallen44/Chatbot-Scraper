@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ecampus_postgres
+    environment:
+      POSTGRES_USER: ecampus
+      POSTGRES_PASSWORD: ecampus
+      POSTGRES_DB: ecampus
+      TZ: America/New_York
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecampus -d ecampus"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  autoscraper:
+    build: .
+    container_name: autoscraper
+    shm_size: "2gb"
+    environment:
+      TZ: America/New_York
+      DB_URL: postgresql+psycopg2://ecampus:ecampus@db:5432/ecampus
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    container_name: ecampus_api
+    command: python -m scraper.api
+    environment:
+      TZ: America/New_York
+      DB_URL: postgresql+psycopg2://ecampus:ecampus@db:5432/ecampus
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+
+volumes:
+  pgdata:
+
+
+
+
+

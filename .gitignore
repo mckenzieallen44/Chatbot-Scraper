@@ -1,0 +1,35 @@
+# Secrets
+.env
+*.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Large/local files
+scraper.zip
+results.txt
+error_state.png
+
+# Databases/storage
+*.db
+*.sqlite
+*.sqlite3
+data/
+storage/
+qdrant_storage/
+postgres_data/
+
+# Logs/cache
+*.log
+logs/
+.cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

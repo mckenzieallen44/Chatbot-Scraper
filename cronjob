@@ -1,0 +1,10 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+
+0 0 * * * root cd /app && python -m scraper.runme --target catalog >> /var/log/cron.log 2>&1
+0 0 * * * root cd /app && python -m scraper.runme --target geneds >> /var/log/cron.log 2>&1
+0 0 * * * root cd /app && python -m scraper.runme --target ecampus --next-sems 3 >> /var/log/cron.log 2>&1
+
+
+
